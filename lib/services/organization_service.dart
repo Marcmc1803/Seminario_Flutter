@@ -62,6 +62,7 @@ class OrganizationService {
     required DateTime fechaInicio,
     required DateTime fechaFin,
     required List<String> usuarios,
+    required String status,
   }) async {
     try {
       final response = await http.post(
@@ -74,6 +75,7 @@ class OrganizationService {
           'fechaInicio': fechaInicio.toUtc().toIso8601String(),
           'fechaFin': fechaFin.toUtc().toIso8601String(),
           'usuarios': usuarios,
+          'estado': status,
         }),
       );
 

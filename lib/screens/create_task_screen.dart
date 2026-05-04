@@ -27,6 +27,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   DateTime? _startDate;
   DateTime? _endDate;
   late final Set<String> _selectedUsuarioIds;
+  String _selectedStatus = 'To do';
   bool _isSubmitting = false;
 
   @override
@@ -150,6 +151,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
         fechaInicio: _normalizeStartDate(_startDate!),
         fechaFin: _normalizeEndDate(_endDate!),
         usuarios: _selectedUsuarioIds.toList(),
+        status: _selectedStatus,
       );
 
       print('Formulario válido. Datos listos para la Fase 4');
@@ -314,6 +316,27 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                               return 'La fecha de fin no puede ser anterior a la fecha de inicio';
                             }
                             return null;
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                        DropdownButtonFormField<String>(
+                          value: _selectedStatus,
+                          decoration: _buildInputDecoration(
+                            label: 'Estado',
+                            hint: 'Selecciona el estado inicial',
+                            icon: Icons.flag,
+                          ),
+                          items: const [
+                            DropdownMenuItem(value: 'To do', child: Text('To do')),
+                            DropdownMenuItem(value: 'In progress', child: Text('In progress')),
+                            DropdownMenuItem(value: 'Done', child: Text('Done')),
+                          ],
+                          onChanged: (String? newValue) {
+                            if (newValue != null) {
+                              setState(() {
+                                _selectedStatus = newValue;
+                              });
+                            }
                           },
                         ),
                         const SizedBox(height: 20),
